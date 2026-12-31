@@ -1,14 +1,14 @@
 ---
 name: idea-studio
-description: Use `@lyzhi/idea` (`idea`) v0.5.0 Codex-Native CLI & 34-tool Stdio MCP Server (30 PPT/Studio + 4 Figure) to onboard in 10s (`setup`/`doctor`), bind workspaces (`link`/`pull`), import local slide images directly into editable PPTX (`ppt import-images` / `idea_ppt_import_images`), recursively upload & auto-read materials, manage preference memory, apply token-saving outline patches, run 0-credit deck diagnosis, swap approved layouts or 2-page style try-on, perform 0-credit editable-layer fixes, open the layout sketch board (`idea ppt sketch` / `idea_ppt_sketch`), export editable PPTX decks, and invoke Scientific Figure 2.0 (`idea figure <check|draw|refine|export>`, detailed in companion `idea-figure` Skill) on 荔知科研 (https://idea.lyzhi.cn).
+description: Use `@lyzhi/idea` (`idea`) v0.5.1 Codex-Native CLI & 34-tool Stdio MCP Server (30 PPT/Studio + 4 Figure) to onboard in 10s (`setup`/`doctor`), bind workspaces (`link`/`pull`), import local slide images directly into editable PPTX (`ppt import-images` / `idea_ppt_import_images`), recursively upload & auto-read materials, manage preference memory, apply token-saving outline patches, run 0-credit deck diagnosis, swap approved layouts or 2-page style try-on, perform 0-credit editable-layer fixes, open the layout sketch board (`idea ppt sketch` / `idea_ppt_sketch`), export editable PPTX decks, and invoke Scientific Figure 2.0 (`idea figure <check|draw|refine|export>`, detailed in companion `idea-figure` Skill) on 荔知科研 (https://idea.lyzhi.cn).
 ---
 
-# 荔知科研 Idea CLI & MCP Workflow (v0.5.0)
+# 荔知科研 Idea CLI & MCP Workflow (v0.5.1)
 
 ## Role Division Manifesto
 
 - **You (Codex / Claude Code / Cursor / local coding agent)** are the **Lead Designer & Story Writer**: own research, narrative structure, copy polish, preference rules, and frame-by-frame visual QC.
-- **`@lyzhi/idea` v0.5.0** is your **Cloud Rendering, Diagnosis, Refinement & Editable PPTX Engine**: recursive upload with auto OCR/VLM reading, 0-credit deck diagnosis, persistent preference/ban memory, atomic incremental outline patches, approved layout-reference swaps, 2-page style try-on, 4-mode slide editing, 7-mode canvas image/cutout (`remove_bg`), 0-credit `SlideDocumentV1` text/table edits, and high-fidelity editable `.pptx` export.
+- **`@lyzhi/idea` v0.5.1** is your **Cloud Rendering, Diagnosis, Refinement & Editable PPTX Engine**: recursive upload with auto OCR/VLM reading, 0-credit deck diagnosis, persistent preference/ban memory, atomic incremental outline patches, approved layout-reference swaps, 2-page style try-on, 4-mode slide editing, 7-mode canvas image/cutout (`remove_bg`), 0-credit `SlideDocumentV1` text/table edits, and high-fidelity editable `.pptx` export.
 - Run via `idea <cmd> --json` (or `npx -y @lyzhi/idea <cmd> --json`) or Stdio MCP (`npx -y @lyzhi/idea mcp`). Progress logs and `--wait --stream` NDJSON events go to `stderr`; pure JSON goes to `stdout`.
 - Read `references/commands.md` on demand for complete flags, 34 MCP tools, and error schemas. For Scientific Figure 2.0 workflows (`idea figure <check|draw|refine|export>`), see the bundled companion Skill `idea-figure`.
 - For a layout sketch, use `idea ppt sketch --ratio 16:9` or `--ratio 4:3` (`--no-open`, `--json`, and `idea_ppt_sketch` only return `webUrl` offline so the user can draw, copy the PNG, and paste it back into chat without auto-uploading or spending credits).

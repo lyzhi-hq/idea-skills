@@ -1,6 +1,6 @@
 {
   "name": "@lyzhi/idea",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Official CLI, MCP Server & Agent Skills for 荔知科研 (https://idea.lyzhi.cn) — generate, draw, and export editable PPTX and publication-ready scientific figures from terminal and AI coding agents",
   "license": "Apache-2.0",
   "type": "module",

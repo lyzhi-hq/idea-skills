@@ -11,7 +11,7 @@ Official zero-dependency Codex-Native CLI, Local Stdio MCP Server (34 typed tool
 # 1. Preview safe incremental MCP + Skill setup (no files modified)
 npx -y @lyzhi/idea setup codex --dry-run
 
-# 2. Apply safely & verify local config + MCP lazy-load (preserves existing TOML/JSON sections & installs idea-studio Skill)
+# 2. Apply safely & verify local config + MCP lazy-load (preserves existing TOML/JSON sections & installs idea-studio + idea-figure Skills)
 npx -y @lyzhi/idea setup codex --write --verify
 
 # 3. One-time browser device authorization (90-day sliding refresh)
@@ -33,7 +33,9 @@ npx -y @lyzhi/idea --help
 
 Requires Node.js ≥ 18. Works out-of-the-box on Windows (PowerShell / CMD), macOS, and Linux.
 
-## Quick Start (v0.5.0 Codex-Native Workflow)
+> Upgrading from legacy `@aiwelink/idea`? Run `npm uninstall -g @aiwelink/idea && npm install -g @lyzhi/idea` (existing login credentials and cloud projects carry over).
+
+## Quick Start (v0.5.1 Codex-Native Workflow)
 
 ```bash
 # 1. Create & bind workspace (.idea-workspace.json) — omit <projectId> on all subsequent commands

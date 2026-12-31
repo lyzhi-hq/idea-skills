@@ -1,6 +1,6 @@
-# 荔知科研 Idea CLI (`@lyzhi/idea` v0.5.0 / `idea`) Command & 34-Tool MCP Reference
+# 荔知科研 Idea CLI (`@lyzhi/idea` v0.5.1 / `idea`) Command & 34-Tool MCP Reference
 
-Invoke via global `idea <cmd>` (`npm i -g @lyzhi/idea`) or zero-install `npx -y @lyzhi/idea <cmd>`.
+Invoke via global `idea <cmd>` (`npm install -g @lyzhi/idea`) or zero-install `npx -y @lyzhi/idea <cmd>`.
 Base endpoint defaults to `https://idea.lyzhi.cn` (override with `IDEA_API_BASE_URL` or `--api-base`).
 All commands accept `--json` (pure JSON on `stdout`, logs & `--stream` NDJSON on `stderr`), `--project-id <id>`, and `--config-dir <path>`.
 When `.idea-workspace.json` is linked (`idea link` or `idea project create --link`), `<projectId>` may be omitted on all project, asset, PPT, and canvas commands.
@@ -20,7 +20,7 @@ Every `--json` error and MCP `isError: true` response returns:
 | `5` | Active job exists (`JOB_IN_PROGRESS`) | `false` | Poll `idea ppt status <details.jobId> --wait --stream --json` |
 | `6` | Burst rate limit (`RATE_LIMITED`) | `true` | Wait `details.retryAfterSec` seconds, then retry once |
 
-## Onboarding, Doctor & Workspace Context (v0.5.0)
+## Onboarding, Doctor & Workspace Context (v0.5.1)
 
 ```bash
 idea setup codex|claude|cursor [--project] [--write] [--dry-run] [--verify] [--command <bin>] [--json]
