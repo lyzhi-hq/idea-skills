@@ -1,0 +1,42 @@
+{
+  "name": "@lyzhi/idea",
+  "version": "0.5.0",
+  "description": "Official CLI, MCP Server & Agent Skills for 荔知科研 (https://idea.lyzhi.cn) — generate, draw, and export editable PPTX and publication-ready scientific figures from terminal and AI coding agents",
+  "license": "Apache-2.0",
+  "type": "module",
+  "homepage": "https://github.com/lyzhi-hq/idea-skills#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lyzhi-hq/idea-skills.git"
+  },
+  "bugs": {
+    "url": "https://github.com/lyzhi-hq/idea-skills/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "bin": {
+    "idea": "bin/idea.mjs"
+  },
+  "files": [
+    "bin/idea.mjs",
+    "bin/idea-mcp.mjs",
+    "skills",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "idea",
+    "ppt",
+    "pptx",
+    "slides",
+    "cli",
+    "mcp",
+    "ai-agent",
+    "skill"
+  ],
+  "dependencies": {}
+}
