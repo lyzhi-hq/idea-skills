@@ -1,4 +1,4 @@
-# Gates, Split-Flow Login, MCP vs CLI Routing & Error Recovery (v0.7.0)
+# Gates, Split-Flow Login, MCP vs CLI Routing & Error Recovery (v0.7.1)
 
 > On-demand playbook for `skills/idea-studio/SKILL.md`.
 
@@ -6,7 +6,7 @@
 
 ## 1. Exit Code `10` (`CONFIRMATION_REQUIRED`) Protocol
 
-`@lyzhi/idea` v0.7.0 separates **human confirmation gates** (Exit Code `10`) from syntax/input errors (Exit Code `2`).
+`@lyzhi/idea` v0.7.1 separates **human confirmation gates** (Exit Code `10`) from syntax/input errors (Exit Code `2`).
 
 ### Covered Commands & Rules
 
@@ -94,7 +94,7 @@ In MCP, use `idea_auth_login(action="start")` → show `verificationUriComplete`
 
 ## 5. Silent Background Auto-Update, Rollback & Passive `_notice`
 
-- **Built-in Silent Background Auto-Update**: `@lyzhi/idea` v0.7.0 automatically checks npmmirror/npmjs in a detached zero-window background Node process (throttled to 12h, SHA-512 verified, pure-JS safe tar extraction, atomic `current.json` switch) and auto-syncs already-installed official Skill directories — taking effect cleanly on the next run without blocking or polluting `stdout`/`stderr`.
+- **Built-in Silent Background Auto-Update**: `@lyzhi/idea` v0.7.1 automatically checks npmmirror/npmjs in a detached zero-window background Node process (throttled to 12h, SHA-512 verified, pure-JS safe tar extraction, atomic `current.json` switch) and auto-syncs already-installed official Skill directories — taking effect cleanly on the next run without blocking or polluting `stdout`/`stderr`.
 - **Controls**:
   - `idea update --check --json` — inspect bundled vs cached version, latest release, auto-update state, and Skill drift.
   - `idea update` — run foreground verified self-update and sync installed Skills immediately (no external `npm` required).

@@ -1,17 +1,23 @@
 ---
 name: idea-figure
-version: 0.7.0
+version: 0.7.1
 description: Use `@lyzhi/idea` (`idea figure <check|draw|refine|edit|export>` & MCP `idea_figure_*`) for anonymous `.svg`/`.pdf` publication preflight checks, venue-ready scientific figures across 6 narrative roles (`teaser_abstract`, `paper_method`, `mechanism_device`, `result_compare`, `nsfc_roadmap`, `taxonomy_model` + `auto`) defaulting to `classic_academic_gray` with 5 structural styles, `missingInfoSuggestions` (`searchHint`) + `scientificAudit`, 0-credit `refine`, and watermark-free PDF/SVG/PPTX/PNG export (`--unlock`). 不负责：PPT 演示文稿制作与本地截图转可编辑 PPTX（走 `idea-studio`）。
 ---
 
-# 荔知科研矢量图 2.0 Skill (`idea figure`, v0.7.0)
+# 荔知科研矢量图 2.0 Skill (`idea figure`, v0.7.1)
 
-## 0. 分工、路由与禁止盲猜铁律
+## 0. 强触发参考索引、分工路由与禁止盲猜铁律
+
+| 触发条件 | 动作 |
+|---|---|
+| 执行端到端论文图剧本（LaTeX/方法段 → 6 角色选型 → 先出图 0 积分精修 → 投稿预检零红标导出） | **必须**阅读 `references/workflows.md` |
+| 需要完整 CLI 参数、退出码或 MCP `idea_figure_*` Schema | 阅读 `references/figure-commands.md` |
+| 不确定某命令精确参数、枚举值或必填项 | 运行 `idea schema "figure draw" --json` 或 `idea figure <cmd> --help`（**严禁猜参**） |
 
 - **你（本地编码 Agent）**负责：盘点本地真实实验证据与论文符号、用 `idea figure draw --from <file>` 快速先出图、按 `missingInfoSuggestions[].searchHint` 检索用户已授权工作区补全缺失细节、核对 `scientificAudit` 标记、在用户确认 diff 后插入 LaTeX。
 - **`@lyzhi/idea` CLI / MCP** 负责：出版规范预检（**匿名零登录可用**）、统一先出图（默认 `classic_academic_gray` 经典论文灰白风）、5 套结构级学术风格 0 积分一键切换、国自然技术路线图 (`nsfc_roadmap`)、0 积分实图热替换与科学标记确认、按图解锁无水印导出（PDF / PPTX / SVG / PNG）。
-- **MCP vs CLI 路由**：已挂载 MCP（`npx -y @lyzhi/idea@latest mcp`）时常规调用优先用 `idea_figure_*`（免 Shell 转义坑）；裸终端/CI/脚本或需要 `@file` / `-` stdin 传长描述时用 CLI。
-- **禁止盲猜参数**：调任何不熟的 `figure` 子命令前，先运行 `idea figure <cmd> --help` 或查阅 `references/figure-commands.md`。
+- **MCP vs CLI 路由**：已挂载 MCP（推荐纯绘图宿主使用 `npx -y @lyzhi/idea@latest mcp --modules figure` 省掉 ~75% 常驻上下文 Token）时常规调用优先用 `idea_figure_*`；裸终端/CI/脚本或需要 `@file` / `-` stdin 传长描述时用 CLI。
+- **禁止盲猜参数**：调任何不熟的 `figure` 子命令前，先运行 `idea schema "figure <cmd>" --json` 或 `idea figure <cmd> --help`。
 - **多行长文本免疫**：`--prompt` 与 `--instruction` 原生支持 `@./prompt.txt` 与 `-`（stdin），避免 PowerShell/CMD 引号换行炸雷。
 
 ## 1. 不可违反的核心铁律与 2.0 出版规范

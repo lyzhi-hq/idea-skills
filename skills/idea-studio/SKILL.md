@@ -1,29 +1,30 @@
 ---
 name: idea-studio
-version: 0.7.0
+version: 0.7.1
 description: Use `@lyzhi/idea` (`idea` CLI & 36-tool Stdio MCP) for PPT slide decks, Mode A 2-page diagnostic trial with 1 free dual-style comparison (`ppt trial`), 6 structure primitives (`--structure-preset`), left/right slide revision compare & 0-credit rollback (`ppt revisions`), local image-to-editable-PPTX conversion (`ppt import-images`), material OCR/VLM parsing, 0-credit deck diagnosis, slide refinement, canvas image/cutout (`remove_bg`), and editable `.pptx`/`.pdf` export on 荔知科研 (https://idea.lyzhi.cn). 不负责：学术论文矢量图、国自然技术路线图或投稿图预检（走 `idea-figure`）；纯本地文本或代码修改无需云端渲染时勿调用。
 ---
 
-# 荔知科研 Idea CLI & MCP Workflow (v0.7.0)
+# 荔知科研 Idea CLI & MCP Workflow (v0.7.1)
 
 ## 1. Strong-Trigger Reference Index (Read On Demand Only)
 
 | Trigger Condition | Action |
 |---|---|
+| Running an end-to-end large-document (up to 200 MB) → Mode A 2-page trial → left/right refinement deck, or local screenshots/PDF → editable PPTX | **MUST** read `references/workflows.md` |
 | Need full CLI flags, subcommand syntax, or 36 MCP tool schemas | Read `references/commands.md` |
 | Hit Exit Code `10` (`CONFIRMATION_REQUIRED`), `AUTH_REQUIRED` (headless/SSH), `REVISION_CONFLICT`, `OUTLINE_PATCH_REJECTED`, or choosing MCP vs CLI | **MUST** read `references/gates-and-errors.md` |
-| Unsure of any single command's flags, risk level (`read`/`write`/`billable`), or examples | Run `idea <group> <cmd> --help` (**never guess flags**) |
+| Unsure of any single command's exact parameters, enums, required fields, or risk level | Run `idea schema "<cmd>" --json` or `idea <group> <cmd> --help` (**never guess flags**) |
 | User asks for scientific paper figures, NSFC roadmaps, or `.svg`/`.pdf` submission preflight | Switch to companion Skill `idea-figure` (`idea skill read idea-figure`) |
 
 ## 2. Role Division & MCP vs CLI Routing
 
-- **You (coding agent)** are the **Lead Designer & Story Writer**: research, narrative structure, copy polish, preference rules, and visual QC.
-- **`@lyzhi/idea` v0.7.0** is your **Cloud Rendering, Diagnosis, Refinement & Editable PPTX Engine** (with built-in pure-Node silent background auto-update & automatic local Skill sync).
+- **You (coding agent)** are the **Lead Designer & Story Writer**: research, local preprocessing of large documents, narrative structure, copy polish, preference rules, and visual QC.
+- **`@lyzhi/idea` v0.7.1** is your **Cloud Rendering, Diagnosis, Refinement & Editable PPTX Engine** (with built-in pure-Node silent background auto-update & automatic local Skill sync).
 - **MCP vs CLI Routing**:
-  - **Prefer MCP** (`npx -y @lyzhi/idea@latest mcp`) when mounted for routine structured calls (zero shell-escaping issues, 25s bounded waits, inline image previews).
-  - **Prefer CLI** (`idea <cmd> --json`) for setup/diagnostics/updates (`setup`, `doctor`, `update`), long-running `--wait --stream` jobs, workspace sync (`pull`), or shell-only hosts.
+  - **Prefer MCP** (`npx -y @lyzhi/idea@latest mcp`, or trimmed `--modules ppt` / `--modules ppt,figure` to save resident context tokens) when mounted for routine structured calls.
+  - **Prefer CLI** (`idea <cmd> --json`) for setup/diagnostics/schema/updates (`setup`, `doctor --offline`, `schema`, `update`), long-running `--wait --stream` jobs, workspace sync (`pull`), or shell-only hosts.
 - **Zero-Guessing & Token Discipline**:
-  - **Never guess flags** — check `idea <group> <cmd> --help` before calling unfamiliar commands.
+  - **Never guess flags** — run `idea schema "<cmd>" --json` (or `idea <group> <cmd> --help`) before calling unfamiliar commands.
   - Pass `--concise --json` on `project list/show`, `asset list`, `ppt outline/slides/diagnose` to cut 60%–80% tokens.
   - For multi-line Chinese/Markdown `--instruction`, `--requirements`, `--prompt`, `--topic`, `--style`, `--text`, `--ops`, or `--patch`, pass `@./file.txt` or `-` (stdin) to avoid PowerShell/CMD escaping bugs.
   - All success JSON outputs include top-level `ok: true`; progress logs & `--stream` NDJSON go to `stderr`.
@@ -31,8 +32,8 @@ description: Use `@lyzhi/idea` (`idea` CLI & 36-tool Stdio MCP) for PPT slide de
 ## 3. 10-Second Onboarding, Split-Flow Login & Workspace Binding
 
 1. **Setup & Health Check**:
-   - `idea setup codex --write --verify --json` (also supports `claude` / `cursor`, `--project`; writes `npx -y @lyzhi/idea@latest mcp`).
-   - `idea doctor --json` (shows bundled vs cached running version, auto-update state & Skill sync; add `--fix` to sync outdated local Skills) · `idea update [--check|--skills-only|--rollback|--off|--on] --json`.
+   - `idea setup codex --write --verify --json` (supports `codex | claude | cursor | orca | trae | antigravity | openclaw`, `--project`, and `--modules <list>` to trim MCP tools; writes `npx -y @lyzhi/idea@latest mcp`).
+   - `idea doctor --offline --json` (0-network millisecond local check of Node, credentials, bundled/cached runtime, Skills & MCP) · `idea doctor --json` (full 6-point check; `--fix` syncs outdated local Skills) · `idea update [--check|--skills-only|--rollback|--off|--on] --json`.
 2. **Non-Blocking Split-Flow Login (Required for SSH / WSL / Agent Harnesses)**:
    - Never block on `idea login` in non-interactive shells. Run `idea login --no-wait --json --qr`, show the user `verificationUriComplete` + `userCode` (or QR), then complete with `idea login --device-code <handle> --json`.
 3. **Pre-Create Inventory, Style Selection & Workspace Binding (Gate 0)**:

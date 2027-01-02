@@ -5,7 +5,7 @@ Official zero-dependency Agent-Native CLI, Local Stdio MCP Server (36 typed tool
 > **One-line Agent Onboarding**: Tell Codex, Claude Code, Cursor, Trae, Orca, or Antigravity:
 > `Read https://idea.lyzhi.cn/install.md and set up Idea CLI for me.`
 
-## 10-Second Setup for Codex / Claude Code / Cursor
+## 10-Second Setup for Codex / Claude Code / Cursor / Orca / Trae / Antigravity / OpenClaw
 
 ```bash
 # 1. Preview safe incremental MCP + Skill setup (no files modified)
@@ -13,16 +13,20 @@ npx -y @lyzhi/idea@latest setup codex --dry-run
 
 # 2. Apply safely & verify local config + MCP lazy-load (writes npx -y @lyzhi/idea@latest mcp & installs official Skills)
 npx -y @lyzhi/idea@latest setup codex --write --verify
+# Trim MCP tools on demand to save 70%–80% context tokens (e.g. figure-only or ppt+figure):
+npx -y @lyzhi/idea@latest setup orca --modules figure --write --verify
 
 # 3. Non-blocking Split-Flow login + zero-dependency terminal QR (works in SSH / WSL / Agent harnesses)
 npx -y @lyzhi/idea@latest login --no-wait --json --qr
 npx -y @lyzhi/idea@latest login --device-code <handle> --json
 
-# 4. Run 6-point environment, MCP & Skill version sync check
+# 4. Run millisecond offline check or full 6-point check + zero-guess schema discovery
+npx -y @lyzhi/idea@latest doctor --offline --json
 npx -y @lyzhi/idea@latest doctor --json
+npx -y @lyzhi/idea@latest schema "figure draw" --json
 ```
 
-Supports `codex`, `claude`, and `cursor` (add `--project` for project-scoped config).
+Supports `codex`, `claude`, `cursor`, `orca`, `trae`, `antigravity`, and `openclaw` (add `--project` for project-scoped config, `--modules <list>` to trim MCP tools).
 
 ## Install & Upgrade CLI
 
@@ -42,19 +46,15 @@ Requires Node.js ≥ 18. Zero runtime dependencies. Works out-of-the-box on Wind
 
 > Upgrading from legacy `@aiwelink/idea`? Run `npm uninstall -g @aiwelink/idea && npm install -g @lyzhi/idea` (existing login credentials and cloud projects carry over).
 
-## What's New in v0.7.0
+## What's New in v0.7.1
 
-- **Silent Background Auto-Update + Automatic Local Skill Sync (Zero-Dependency Pure Node)**:
-  - Ultra-thin immutable launcher (`bin/idea.mjs`, `< 8 KB`) loads cached newer verified runtimes (`versions/<ver>/bin/idea-core.mjs`) in `< 1 ms` with silent fallback on any corruption (zero `stdout` pollution).
-  - Detached zero-window background updater checks npmmirror/npmjs (12h throttle, 30m retry cooldown, atomic `update.lock`), enforces HTTPS + trusted host allowlist + mandatory SHA-512 `timingSafeEqual` + pure-JS safe tar extraction (blocks path traversal, symlinks/hardlinks, and > 10 MiB bombs), atomically switches `current.json`, cleans up old versions (max 2 retained), and auto-syncs already-installed official Skills.
-  - Full manual controls: `idea update [--check|--skills-only|--rollback|--off|--on] --json` and `idea doctor --json` runtime/auto-update visibility.
-- **PPT Mode A Diagnostic Trial & Revision Compare (`ppt trial`, `ppt revisions`, 36 MCP Tools)**:
-  - 2-page diagnostic trial with 1 free dual-style preview comparison per project (`idea ppt trial status|start|adopt` / `idea_ppt_diagnostic_trial`), 6 structural layout primitives (`--structure-preset`), and 0-credit left/right revision comparison & rollback (`idea ppt revisions list|decision|switch` / `idea_ppt_slide_revisions`).
-- **Scientific Figure 2.0 — 6 Narrative Roles**:
-  - `idea figure draw --scenario` & MCP `idea_figure_draw` now support all 6 roles (`teaser_abstract`, `paper_method`, `mechanism_device`, `result_compare`, `nsfc_roadmap`, `taxonomy_model` + `auto`) with `missingInfoSuggestions[].searchHint` local AI collaborative completion.
-- **v0.6.0 Foundations Included**: Split-Flow Login + zero-dep QR (`idea login --no-wait --json --qr`), Exit Code `10` confirmation gate, `@file` / `-` stdin multi-line flags, subcommand `--help`, `--concise`, and `idea skill list / read`.
+- **Zero-Guessing Parameter Self-Discovery (`idea schema <cmd> [--list] [--json]`)**: Lazy-loads exact JSON Schema, enum values, required fields, risk levels, and CLI examples directly from the MCP chunk (0 core bloat) so AI agents never guess flags.
+- **Offline Millisecond Diagnostics (`idea doctor --offline --json`) & 7-Host One-Command Setup**: Skips all network calls to verify Node, credentials, bundled vs. cached runtime, managed Skill consistency, and local MCP handshake in milliseconds; `idea setup` now covers `codex | claude | cursor | orca | trae | antigravity | openclaw` (with optional `--modules <list>`).
+- **On-Demand MCP Module Trimming (`idea mcp --modules <list>`)**: Default exposes all 36 tools (100% backward compatible); pass `--modules figure` (9 tools: 5 base core + 4 figure tools) or `--modules ppt,figure` / `--modules core,ppt` to cut ~70%–80% resident context tokens for focused workflows.
+- **End-to-End Golden Workflow Playbooks (`references/workflows.md`)**: Shipped inside both `idea-studio` (200 MB-class large document local preprocessing → Mode A 2-page trial → left/right refinement; screenshots/PDF → editable PPTX) and `idea-figure` (LaTeX → 6 roles → 0-credit progressive refinement → zero-red-flag submission export).
+- **Built on v0.7.0 Pure-Node Silent Auto-Update**: Thin `< 8 KB` immutable launcher (`bin/idea.mjs`), SHA-512 verified pure-JS tar extraction, atomic `current.json` switch, auto-sync of installed official Skills, and instant `idea update --rollback`.
 
-## Quick Start (v0.7.0 Agent-Native Workflow)
+## Quick Start (v0.7.1 Agent-Native Workflow)
 
 ```bash
 # 1. Create & bind workspace (.idea-workspace.json) — omit <projectId> on all subsequent commands
@@ -118,10 +118,10 @@ idea figure export <figureId> --unlock --yes --format pdf,svg,pptx,png --out ./f
 
 ## Local Stdio MCP Server (36 Typed Tools)
 
-Connect Codex, Cursor, Claude Code, Cherry Studio, Trae, or Orca via standard Stdio MCP (`bin/idea-mcp.mjs` is lazy-loaded only when running `idea mcp`):
+Connect Codex, Cursor, Claude Code, Cherry Studio, Trae, Orca, Antigravity, or OpenClaw via standard Stdio MCP (`bin/idea-mcp.mjs` is lazy-loaded only when running `idea mcp`):
 
 ```toml
-# ~/.codex/config.toml
+# ~/.codex/config.toml (full 36 tools; append "--modules", "figure" to trim to 9 tools and save ~75% context tokens)
 [mcp_servers.idea]
 command = "npx"
 args = ["-y", "@lyzhi/idea@latest", "mcp"]

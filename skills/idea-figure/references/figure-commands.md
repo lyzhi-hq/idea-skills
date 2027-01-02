@@ -1,4 +1,4 @@
-# `@lyzhi/idea` Scientific Figure 2.0 Command & MCP Reference (v0.7.0)
+# `@lyzhi/idea` Scientific Figure 2.0 Command & MCP Reference (v0.7.1)
 
 > On-demand reference for `skills/idea-figure/SKILL.md`.
 > REST namespace: `/api/v1/cli/figure/*` · Output contract: pure JSON to `stdout` (`ok: true/false`) when `--json` is set; progress logs go to `stderr`.
@@ -85,7 +85,7 @@ idea figure export <figureId> \
 
 ---
 
-## 2. MCP Tools (`npx -y @lyzhi/idea@latest mcp` — 4 Figure Tools)
+## 2. MCP Tools (`npx -y @lyzhi/idea@latest mcp --modules figure` — 4 Figure Tools + 5 Base Core Tools)
 
 | Tool | Auth | Key 2.0 Inputs |
 |---|---|---|

@@ -1,9 +1,9 @@
-# 荔知科研 Idea CLI (`@lyzhi/idea` v0.7.0 / `idea`) Command & 36-Tool MCP Reference
+# 荔知科研 Idea CLI (`@lyzhi/idea` v0.7.1 / `idea`) Command & 36-Tool MCP Reference
 
 Invoke via global `idea <cmd>` (`npm install -g @lyzhi/idea`) or zero-install `npx -y @lyzhi/idea@latest <cmd>`.
 Base endpoint defaults to `https://idea.lyzhi.cn` (override with `IDEA_API_BASE_URL` or `--api-base`).
 All commands accept `--json` (pure JSON on `stdout` with top-level `ok: true/false`; logs & `--stream` NDJSON on `stderr`), `--no-notice` (or `IDEA_NO_UPDATE_NOTIFIER=1`), `--project-id <id>`, and `--config-dir <path>`.
-Subcommand help: `idea <group> [cmd] --help` displays exact `Risk (read|write|billable)`, `When to use`, `Flags`, and `Examples`.
+Zero-guessing parameter discovery: `idea schema "<cmd>" --json` (or `idea schema --list --json`) lazy-loads exact JSON Schema, enums, required fields, risk level, and examples; `idea <group> [cmd] --help` prints human help.
 Multi-line input: `--instruction`, `--requirements`, `--prompt`, `--topic`, `--style`, `--text`, `--ops`, and `--patch` all natively support `@./path` (blocked on `.env`/`.ssh`/`.git`/`*.pem`/`*.key`/symlinks) and `-` (read from stdin; max 1 flag per call).
 
 ## Exit Codes & Self-Healing Error Envelope
@@ -22,11 +22,13 @@ Every `--json` error and MCP `isError: true` response returns:
 | `5` | Active job exists (`JOB_IN_PROGRESS`) | `false` | Poll `idea ppt status <details.jobId> --wait --stream --json` |
 | `6` | Burst rate limit (`RATE_LIMITED`) | `true` | Wait `details.retryAfterSec` seconds, then retry once |
 
-## Onboarding, Auto-Update, Doctor, Skills & Workspace Context (v0.7.0)
+## Onboarding, Schema Discovery, Auto-Update, Doctor, Skills & Workspace Context (v0.7.1)
 
 ```bash
-idea setup codex|claude|cursor [--project] [--write] [--dry-run] [--verify] [--command <bin>] [--json]  # writes npx -y @lyzhi/idea@latest mcp
-idea doctor [--fix] [--json]                          # runtime (bundled/cached + autoUpdate), auth, connectivity, quota/channel, 36-tool MCP, Skill sync
+idea setup codex|claude|cursor|orca|trae|antigravity|openclaw [--modules core|ppt|canvas|figure|all] [--project] [--write] [--dry-run] [--verify] [--command <bin>] [--json]
+idea doctor [--offline] [--fix] [--json]              # --offline skips all network calls for ms-level Node/creds/version/Skill/MCP verification
+idea schema [<cmd> | --list] [--json]                 # zero-guess parameter self-discovery (lazy-loaded JSON Schema, enums, required fields & examples)
+idea mcp [--modules core|ppt|canvas|figure|all]       # local Stdio MCP server (default 36 tools; --modules figure exposes 9 trimmed tools, saving ~75% context tokens)
 idea update [--check] [--skills-only] [--rollback] [--off] [--on] [--json]  # pure-Node verified self-update + auto-sync installed Skills; rollback or toggle background auto-update
 idea skill list [--json]                              # list bundled official Skills & references (from active running version)
 idea skill read <idea-studio|idea-figure>[/<relPath>] [--json]  # read version-matched Skill/reference directly (works in bare npx)
