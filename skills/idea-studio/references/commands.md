@@ -1,4 +1,4 @@
-# 荔知科研 Idea CLI (`@lyzhi/idea` v0.6.0 / `idea`) Command & 34-Tool MCP Reference
+# 荔知科研 Idea CLI (`@lyzhi/idea` v0.7.0 / `idea`) Command & 36-Tool MCP Reference
 
 Invoke via global `idea <cmd>` (`npm install -g @lyzhi/idea`) or zero-install `npx -y @lyzhi/idea@latest <cmd>`.
 Base endpoint defaults to `https://idea.lyzhi.cn` (override with `IDEA_API_BASE_URL` or `--api-base`).
@@ -22,13 +22,13 @@ Every `--json` error and MCP `isError: true` response returns:
 | `5` | Active job exists (`JOB_IN_PROGRESS`) | `false` | Poll `idea ppt status <details.jobId> --wait --stream --json` |
 | `6` | Burst rate limit (`RATE_LIMITED`) | `true` | Wait `details.retryAfterSec` seconds, then retry once |
 
-## Onboarding, Update, Doctor, Skills & Workspace Context (v0.6.0)
+## Onboarding, Auto-Update, Doctor, Skills & Workspace Context (v0.7.0)
 
 ```bash
 idea setup codex|claude|cursor [--project] [--write] [--dry-run] [--verify] [--command <bin>] [--json]  # writes npx -y @lyzhi/idea@latest mcp
-idea doctor [--fix] [--json]                          # runtime, auth, connectivity, quota/channel, 34-tool MCP, Skill version drift
-idea update [--check] [--skills-only] [--json]        # global npm upgrade + auto-sync installed Skills (or skills-only in npx)
-idea skill list [--json]                              # list bundled official Skills & references
+idea doctor [--fix] [--json]                          # runtime (bundled/cached + autoUpdate), auth, connectivity, quota/channel, 36-tool MCP, Skill sync
+idea update [--check] [--skills-only] [--rollback] [--off] [--on] [--json]  # pure-Node verified self-update + auto-sync installed Skills; rollback or toggle background auto-update
+idea skill list [--json]                              # list bundled official Skills & references (from active running version)
 idea skill read <idea-studio|idea-figure>[/<relPath>] [--json]  # read version-matched Skill/reference directly (works in bare npx)
 idea skill install [--target auto|claude|codex|cursor|trae|orca|antigravity|all] [--sync-installed] [--project] [--dir <path>] [--json]
 idea skill status [--project] [--json]
@@ -101,18 +101,25 @@ idea ppt bind-asset [projectId] --asset <assetId> --page <N> [--slot right|left|
 idea ppt bind-asset [projectId] --unbind --page <N> [--expected-meta-revision <n>] [--json]
 idea ppt diagnose [projectId] [--focus all] [--slides 1,3,5] [--concise] [--json]
 
-# 3. Sample draw, 2-page style try-on, and local preview persistence (billable: --max-points <est> or --yes; else Exit 10)
+# 3. Mode A 2-page diagnostic trial (1 free dual-style compare), sample draw & local preview persistence (billable: --max-points <est> or --yes; else Exit 10)
+idea ppt trial status [projectId] [--json]
+idea ppt trial start [projectId] [--style-preset preset_editorial_white] [--compare-style-preset preset_tech_blue_dark --free-compare] [--dry-run] [--max-points <n>] [--yes] [--wait] [--json]
+idea ppt trial adopt [projectId] --variant <variantId> [--continue-remaining=true|false] [--dry-run] [--max-points <est>] [--yes] [--wait] [--json]
 idea ppt draw [projectId] --slides 1,2 --dry-run --json
 idea ppt draw [projectId] --slides 1,2 --max-points 200 --wait --stream --json
 idea ppt draw [projectId] --try-on --style-preset <id> [--style <text|@file|->] [--target-bg #FAF6EE] [--max-points 200] --dry-run --json
 idea ppt draw [projectId] --apply-remaining --anchor-slides 1,2 --max-points <est> --wait --stream --json
 idea ppt slides [projectId] [--slides 1,2] [--save-dir ./.idea-work/slides] [--variant source|converted|both] [--concise] [--json]
 
-# 4. 0-credit surgical SlideDocumentV1 read & text/table/layer patch (supports --patch @file/-)
+# 4. 0-credit slide revision compare/rollback & surgical SlideDocumentV1 read/patch (supports --patch @file/-)
+idea ppt revisions list [projectId] (--slide <N> | --slide-id <id>) [--json]
+idea ppt revisions decision [projectId] --slide <N> --candidate <revId> --decision adopt|keep_previous [--comparison <cmpId>] [--json]
+idea ppt revisions switch [projectId] --slide <N> --revision <revId> [--json]
 idea ppt doc [projectId] --slide <N> [--include-full] [--json]
 idea ppt doc [projectId] --slide <N> --expected-doc-revision <rev> [--patch-text "tb_1=新标题"] [--patch-table "tbl_1:0,1=99.4%"] [--delete-layer sh_9] [--patch <json|@file|->] [--patch-file ./patch.json] [--json]
 
-# 5. Single-slide 4-mode edit, redraw & decoupled export/download (billable: --max-points <est> or --yes; else Exit 10)
+# 5. Single-slide 4-mode edit (with 6 structure primitives & --preserve-previous), redraw & decoupled export/download
+idea ppt edit [projectId] --slide <N> --structure-preset editorial_composite_table --preserve-previous --instruction <text|@file|-> --expected-source-revision <rev> --dry-run --json
 idea ppt edit [projectId] --slide <N> --layout-ref <layoutId> --preserve-composition=false --instruction <text|@file|-> --expected-source-revision <rev> --dry-run --json
 idea ppt edit [projectId] --slide <N> --mode local_composite --region 0.6,0.2,0.35,0.4 --instruction @./edit.txt --expected-source-revision <rev> --max-points 100 --wait --stream --save-dir ./.idea-work/slides --json
 idea ppt edit list|cancel|reconcile [projectId] ... [--json]
@@ -132,18 +139,18 @@ idea canvas image [projectId] --mode generate --prompt @./prompt.txt --max-point
 idea canvas image status|cancel|reconcile [projectId] ... [--json]
 ```
 
-## Scientific Figure 2.0 (See Companion `idea-figure` Skill)
+## Scientific Figure 2.0 — 6 Narrative Roles (See Companion `idea-figure` Skill)
 
 ```bash
 idea figure check ./figures/ --venue cvpr_double [--out-html ./check-report.html] [--strict] [--json]
-idea figure draw --from ./method.tex --scenario paper_method|nsfc_roadmap|result_compare --style classic_academic_gray [--prompt <text|@file|->] [--slot slotId=path]... [--dry-run] [--max-points <n>] [--yes] [--json]
+idea figure draw --from ./method.tex --scenario auto|teaser_abstract|paper_method|mechanism_device|result_compare|nsfc_roadmap|taxonomy_model --style classic_academic_gray [--prompt <text|@file|->] [--slot slotId=path]... [--dry-run] [--max-points <n>] [--yes] [--json]
 idea figure refine <figureId> [--style <preset>] [--confirm-flag <flagId>]... [--restore <rev>] [--slot slotId=path]... [--set nodeId.field=val] [--refresh] [--instruction <text|@file|->] [--max-points <n>] [--yes] [--json]
 idea figure export <figureId> [--unlock] [--format pdf,svg,pptx,png] [--out ./figures] [--max-points <n>] [--yes] [--json]
 ```
 
-## Local Stdio MCP Server (`npx -y @lyzhi/idea@latest mcp` — 34 Typed Tools)
+## Local Stdio MCP Server (`npx -y @lyzhi/idea@latest mcp` — 36 Typed Tools)
 
-Billable MCP tools (`idea_ppt_draw`, `idea_ppt_export`, `idea_ppt_redraw`, `idea_ppt_slide_edit`, `idea_canvas_image`, `idea_figure_draw`, `idea_figure_refine`, `idea_figure_export` with `unlock: true`) accept `maxPoints` or `confirm: true` and return `isError: true` + `CONFIRMATION_REQUIRED` when unconfirmed and estimated points `> 0`. `idea_capabilities` and `idea_auth_status` pass through lightweight `updateNotice` when drift is detected.
+Includes `idea_ppt_diagnostic_trial` and `idea_ppt_slide_revisions` for Mode A. Billable MCP tools (`idea_ppt_draw`, `idea_ppt_diagnostic_trial`, `idea_ppt_export`, `idea_ppt_redraw`, `idea_ppt_slide_edit`, `idea_canvas_image`, `idea_figure_draw`, `idea_figure_refine`, `idea_figure_export` with `unlock: true`) accept `maxPoints` or `confirm: true` and return `isError: true` + `CONFIRMATION_REQUIRED` when unconfirmed and estimated points `> 0`. `idea_capabilities` and `idea_auth_status` pass through lightweight `updateNotice` when drift is detected.
 
 ## Key Error Envelope Details (`--json`)
 

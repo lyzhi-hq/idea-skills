@@ -1,4 +1,4 @@
-# Gates, Split-Flow Login, MCP vs CLI Routing & Error Recovery (v0.6.0)
+# Gates, Split-Flow Login, MCP vs CLI Routing & Error Recovery (v0.7.0)
 
 > On-demand playbook for `skills/idea-studio/SKILL.md`.
 
@@ -6,7 +6,7 @@
 
 ## 1. Exit Code `10` (`CONFIRMATION_REQUIRED`) Protocol
 
-`@lyzhi/idea` v0.6.0 separates **human confirmation gates** (Exit Code `10`) from syntax/input errors (Exit Code `2`).
+`@lyzhi/idea` v0.7.0 separates **human confirmation gates** (Exit Code `10`) from syntax/input errors (Exit Code `2`).
 
 ### Covered Commands & Rules
 
@@ -92,7 +92,12 @@ In MCP, use `idea_auth_login(action="start")` → show `verificationUriComplete`
 | `JOB_IN_PROGRESS` | `5` | Do NOT resubmit; poll `idea ppt status <details.jobId> --wait --stream --json`. |
 | `RATE_LIMITED` / `TRANSIENT_ERROR` | `6` / `1` | `retryable: true` — wait `details.retryAfterSec` (if rate-limited) and retry with the **same `--idempotency-key`**. |
 
-## 5. Passive `_notice` & Version Sync
+## 5. Silent Background Auto-Update, Rollback & Passive `_notice`
 
-- CLI `--json` responses may include a non-breaking `_notice: { update?, skills? }` object (0ms local cache check; mute with `--no-notice` or `IDEA_NO_UPDATE_NOTIFIER=1`).
-- Run `idea update --check --json` to check versions, `idea update` to upgrade global CLI and auto-sync installed Skills, or `idea skill install --sync-installed` to sync installed Skills without touching unused host directories.
+- **Built-in Silent Background Auto-Update**: `@lyzhi/idea` v0.7.0 automatically checks npmmirror/npmjs in a detached zero-window background Node process (throttled to 12h, SHA-512 verified, pure-JS safe tar extraction, atomic `current.json` switch) and auto-syncs already-installed official Skill directories — taking effect cleanly on the next run without blocking or polluting `stdout`/`stderr`.
+- **Controls**:
+  - `idea update --check --json` — inspect bundled vs cached version, latest release, auto-update state, and Skill drift.
+  - `idea update` — run foreground verified self-update and sync installed Skills immediately (no external `npm` required).
+  - `idea update --rollback` — atomically switch back to `previousVersion` and restore its official Skills.
+  - `idea update --off` / `idea update --on` — persist background auto-update toggle (also disabled automatically in `CI=true` or when `IDEA_AUTO_UPDATE=0`; set `IDEA_AUTO_SYNC_SKILLS=0` to skip Skill auto-sync).
+- CLI `--json` responses may still include a non-breaking `_notice: { update?, skills? }` object (0ms local cache check; mute with `--no-notice` or `IDEA_NO_UPDATE_NOTIFIER=1`).

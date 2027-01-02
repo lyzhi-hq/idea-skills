@@ -1,4 +1,4 @@
-# `@lyzhi/idea` Scientific Figure 2.0 Command & MCP Reference (v0.6.0)
+# `@lyzhi/idea` Scientific Figure 2.0 Command & MCP Reference (v0.7.0)
 
 > On-demand reference for `skills/idea-figure/SKILL.md`.
 > REST namespace: `/api/v1/cli/figure/*` · Output contract: pure JSON to `stdout` (`ok: true/false`) when `--json` is set; progress logs go to `stderr`.
@@ -30,7 +30,7 @@ Ergonomic one-liner entry point for generating a complete first draft (default `
 ```bash
 idea figure draw \
   [--from <method.tex|outline.md|notes.txt>] \
-  [--scenario paper_method|nsfc_roadmap|result_compare] \
+  [--scenario auto|teaser_abstract|paper_method|mechanism_device|result_compare|nsfc_roadmap|taxonomy_model] \
   [--style classic_academic_gray|journal_pastel_clean|cvpr_vivid_dense|ieee_mono_print|modern_talk_slide] \
   [--scene-type method_overview|result_compare|nsfc_roadmap] \
   [--prompt <text|@file|-> | --prompt-file <path> | --paper <main.tex> --yes] \

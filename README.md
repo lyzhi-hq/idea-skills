@@ -1,6 +1,6 @@
 # `@lyzhi/idea`
 
-Official zero-dependency Agent-Native CLI, Local Stdio MCP Server (34 typed tools, lazy-loaded chunks), and Agent Skills (`idea-studio` + `idea-figure`) for **荔知科研** (`https://idea.lyzhi.cn`).
+Official zero-dependency Agent-Native CLI, Local Stdio MCP Server (36 typed tools, lazy-loaded chunks), and Agent Skills (`idea-studio` + `idea-figure`) for **荔知科研** (`https://idea.lyzhi.cn`).
 
 > **One-line Agent Onboarding**: Tell Codex, Claude Code, Cursor, Trae, Orca, or Antigravity:
 > `Read https://idea.lyzhi.cn/install.md and set up Idea CLI for me.`
@@ -31,24 +31,30 @@ npm install -g @lyzhi/idea
 # Or run directly without global install:
 npx -y @lyzhi/idea@latest --help
 
-# One-command upgrade + automatic installed-host Skill sync:
+# Built-in pure-Node background auto-update + manual controls:
 idea update --check --json
-idea update
+idea update              # Foreground verified self-update + auto-sync installed Skills (no npm needed)
+idea update --rollback   # Instant rollback to previousVersion + restore Skills
+idea update --off        # Disable background auto-update (or --on to re-enable; IDEA_AUTO_UPDATE=0)
 ```
 
 Requires Node.js ≥ 18. Zero runtime dependencies. Works out-of-the-box on Windows (PowerShell / CMD), macOS, and Linux.
 
 > Upgrading from legacy `@aiwelink/idea`? Run `npm uninstall -g @aiwelink/idea && npm install -g @lyzhi/idea` (existing login credentials and cloud projects carry over).
 
-## What's New in v0.6.0
+## What's New in v0.7.0
 
-- **Split-Flow Login + Zero-Dependency QR**: `idea login --no-wait --json --qr` → `idea login --device-code <handle> [--poll-once]` + standalone `idea auth qr <url> [--ascii] [--svg <path>]`.
-- **Exit Code `10` Confirmation Gate (`CONFIRMATION_REQUIRED`)**: Billable commands (`ppt draw/export/redraw/edit`, `canvas image`, `figure draw/refine --instruction/export --unlock`) and MCP tools auto-quote when unconfirmed — 0-credit ops pass silently; paid ops exit with code `10` and exact quote + `suggestedCommand` (`--max-points <est>` or `--yes`).
-- **Unified `ok: true` Envelope + Passive `_notice` + `idea update`**: Every success JSON carries top-level `ok: true`; 0ms local cache detects CLI/Skill drift (mute via `--no-notice` or `IDEA_NO_UPDATE_NOTIFIER=1`); `idea skill install --sync-installed` updates only already-installed hosts.
-- **Multi-Line `@file` / `-` Stdin & Subcommand `--help`**: `--instruction`, `--requirements`, `--prompt`, `--topic`, `--style`, `--text`, `--ops`, and `--patch` accept `@./file.txt` (with `.env`/`.ssh`/key guard) or `-` (stdin); `idea <group> <cmd> --help` shows exact `Risk`, `When to use`, `Flags`, and `Examples`.
-- **`--concise` Compact Mode & `idea skill list / read`**: Cut 60%–80% context tokens on `project list/show`, `asset list`, `ppt outline/slides/diagnose`; read bundled version-matched Skills directly via `idea skill read idea-studio`.
+- **Silent Background Auto-Update + Automatic Local Skill Sync (Zero-Dependency Pure Node)**:
+  - Ultra-thin immutable launcher (`bin/idea.mjs`, `< 8 KB`) loads cached newer verified runtimes (`versions/<ver>/bin/idea-core.mjs`) in `< 1 ms` with silent fallback on any corruption (zero `stdout` pollution).
+  - Detached zero-window background updater checks npmmirror/npmjs (12h throttle, 30m retry cooldown, atomic `update.lock`), enforces HTTPS + trusted host allowlist + mandatory SHA-512 `timingSafeEqual` + pure-JS safe tar extraction (blocks path traversal, symlinks/hardlinks, and > 10 MiB bombs), atomically switches `current.json`, cleans up old versions (max 2 retained), and auto-syncs already-installed official Skills.
+  - Full manual controls: `idea update [--check|--skills-only|--rollback|--off|--on] --json` and `idea doctor --json` runtime/auto-update visibility.
+- **PPT Mode A Diagnostic Trial & Revision Compare (`ppt trial`, `ppt revisions`, 36 MCP Tools)**:
+  - 2-page diagnostic trial with 1 free dual-style preview comparison per project (`idea ppt trial status|start|adopt` / `idea_ppt_diagnostic_trial`), 6 structural layout primitives (`--structure-preset`), and 0-credit left/right revision comparison & rollback (`idea ppt revisions list|decision|switch` / `idea_ppt_slide_revisions`).
+- **Scientific Figure 2.0 — 6 Narrative Roles**:
+  - `idea figure draw --scenario` & MCP `idea_figure_draw` now support all 6 roles (`teaser_abstract`, `paper_method`, `mechanism_device`, `result_compare`, `nsfc_roadmap`, `taxonomy_model` + `auto`) with `missingInfoSuggestions[].searchHint` local AI collaborative completion.
+- **v0.6.0 Foundations Included**: Split-Flow Login + zero-dep QR (`idea login --no-wait --json --qr`), Exit Code `10` confirmation gate, `@file` / `-` stdin multi-line flags, subcommand `--help`, `--concise`, and `idea skill list / read`.
 
-## Quick Start (v0.6.0 Agent-Native Workflow)
+## Quick Start (v0.7.0 Agent-Native Workflow)
 
 ```bash
 # 1. Create & bind workspace (.idea-workspace.json) — omit <projectId> on all subsequent commands
@@ -110,7 +116,7 @@ idea figure refine <figureId> --style journal_pastel_clean --confirm-flag flg_op
 idea figure export <figureId> --unlock --yes --format pdf,svg,pptx,png --out ./figures --json
 ```
 
-## Local Stdio MCP Server (34 Typed Tools)
+## Local Stdio MCP Server (36 Typed Tools)
 
 Connect Codex, Cursor, Claude Code, Cherry Studio, Trae, or Orca via standard Stdio MCP (`bin/idea-mcp.mjs` is lazy-loaded only when running `idea mcp`):
 
@@ -121,15 +127,15 @@ command = "npx"
 args = ["-y", "@lyzhi/idea@latest", "mcp"]
 ```
 
-Tools (34):
+Tools (36):
 - **Auth & discovery (4)**: `idea_auth_status`, `idea_auth_login`, `idea_capabilities`, `idea_layout_references`
 - **Projects & preferences (4)**: `idea_project_list`, `idea_project_create` (`creationType`), `idea_project_update`, `idea_project_prefs`
 - **Assets & reading (3)**: `idea_asset_upload` (`recursive`/`autoRead`/`dryRun`), `idea_asset_list`, `idea_asset_read`
 - **Sketch & direct image import (2)**: `idea_ppt_sketch`, `idea_ppt_import_images`
 - **Outline, diagnosis & real photos (8)**: `idea_ppt_plan`, `idea_ppt_outline_get`, `idea_ppt_outline_update`, `idea_ppt_outline_set`, `idea_ppt_outline_patch`, `idea_ppt_diagnose`, `idea_ppt_asset_bind`, `idea_ppt_slide_assets`
-- **Draw, try-on, preview & refinement (6)**: `idea_ppt_draw`, `idea_ppt_slides_preview`, `idea_ppt_redraw`, `idea_ppt_slide_edit`, `idea_canvas_image`, `idea_ppt_slide_doc`
+- **Draw, Mode A trial, revisions, preview & refinement (8)**: `idea_ppt_draw`, `idea_ppt_diagnostic_trial`, `idea_ppt_slide_revisions`, `idea_ppt_slides_preview`, `idea_ppt_redraw`, `idea_ppt_slide_edit`, `idea_canvas_image`, `idea_ppt_slide_doc`
 - **Export & status (3)**: `idea_ppt_export`, `idea_ppt_export_download`, `idea_job_status`
-- **Scientific Figure 2.0 (4)**: `idea_figure_check` (anonymous OK), `idea_figure_draw`, `idea_figure_refine` (legacy alias `idea_figure_edit`), `idea_figure_export`
+- **Scientific Figure 2.0 — 6 roles (4)**: `idea_figure_check` (anonymous OK), `idea_figure_draw`, `idea_figure_refine` (legacy alias `idea_figure_edit`), `idea_figure_export`
 
 ## Official Agent Skills (`idea-studio` + `idea-figure`)
 

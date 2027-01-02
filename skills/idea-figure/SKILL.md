@@ -1,10 +1,10 @@
 ---
 name: idea-figure
-version: 0.6.0
-description: Use `@lyzhi/idea` (`idea figure <check|draw|refine|edit|export>` & MCP `idea_figure_*`) for anonymous `.svg`/`.pdf` publication preflight checks, venue-ready scientific figures (`paper_method`, `nsfc_roadmap`, `result_compare`) defaulting to `classic_academic_gray` with 5 structural styles, `missingInfoSuggestions` (`searchHint`) + `scientificAudit`, 0-credit `refine`, and watermark-free PDF/SVG/PPTX/PNG export (`--unlock`). 不负责：PPT 演示文稿制作与本地截图转可编辑 PPTX（走 `idea-studio`）。
+version: 0.7.0
+description: Use `@lyzhi/idea` (`idea figure <check|draw|refine|edit|export>` & MCP `idea_figure_*`) for anonymous `.svg`/`.pdf` publication preflight checks, venue-ready scientific figures across 6 narrative roles (`teaser_abstract`, `paper_method`, `mechanism_device`, `result_compare`, `nsfc_roadmap`, `taxonomy_model` + `auto`) defaulting to `classic_academic_gray` with 5 structural styles, `missingInfoSuggestions` (`searchHint`) + `scientificAudit`, 0-credit `refine`, and watermark-free PDF/SVG/PPTX/PNG export (`--unlock`). 不负责：PPT 演示文稿制作与本地截图转可编辑 PPTX（走 `idea-studio`）。
 ---
 
-# 荔知科研矢量图 2.0 Skill (`idea figure`, v0.6.0)
+# 荔知科研矢量图 2.0 Skill (`idea figure`, v0.7.0)
 
 ## 0. 分工、路由与禁止盲猜铁律
 
@@ -31,7 +31,14 @@ description: Use `@lyzhi/idea` (`idea figure <check|draw|refine|edit|export>` & 
   3. `cvpr_vivid_dense`：CV 顶会鲜明
   4. `ieee_mono_print`：IEEE 黑白线稿
   5. `modern_talk_slide`：现代汇报 / 答辩
-- **三大场景**：AI 顶会方法图 (`paper_method`)、国自然技术路线图 (`nsfc_roadmap`)、结果对比拼版 (`result_compare`)。
+- **6 大科研叙事角色（`--scenario` / `scenarioPreset`，亦支持 `auto` 自动判定）**：
+  1. `teaser_abstract`：Fig.1 精华门面图 / Graphical Abstract（痛点 vs 核心洞察与跃迁反差）
+  2. `paper_method`：方法架构 / 流程图（Fig.2 Method / Pipeline，默认）
+  3. `mechanism_device`：机理通路 / 结构器件图（Bio Pathway / Catalyst / Device，透明 3D 部件与矢量骨架混排）
+  4. `result_compare`：实验结果对比拼版（Fig.3/4 Qualitative & Quantitative，实图槽位 + CSV 指标）
+  5. `nsfc_roadmap`：国自然 / 基金技术路线图（三泳道富图绘，黑白打印安全）
+  6. `taxonomy_model`：综述分类树 / 实证路径模型（Survey Taxonomy / SEM / CONSORT）
+- **本地 AI 协同补料指引**：出图返回 `missingInfoSuggestions[]`（含 `searchHint`）与 `evidenceSlots[]` 时，由你按 `searchHint` 在用户授权工作区内检索对应公式、数据表或真实实验图，确认后用 `idea figure refine <id> --slot ... --set ...` 0 积分补齐，严禁自行编造。
 
 ### 铁律 ③：Exit Code `10` 确认门禁 & 严控付费精修次数
 - **Exit Code `10`（`CONFIRMATION_REQUIRED` / `PAPER_EXCERPT_CONFIRM_REQUIRED`）不是报错**：
